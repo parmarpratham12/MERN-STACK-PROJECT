@@ -6,7 +6,7 @@ import { sendMessage } from '../controllers/meassage.controller.js';
 
 const router = express.Router();
 
-router.get("/user",protectRoute , getUserForSidebar);
+router.get("/users",protectRoute , getUserForSidebar);
 router.get("/:id",protectRoute , getMessaeges);
 
 router.post("/send/:id", protectRoute, sendMessage);    

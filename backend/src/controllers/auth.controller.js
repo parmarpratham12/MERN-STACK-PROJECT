@@ -113,9 +113,9 @@ try {
     const updatedUser = await User.findByIdAndUpdate(userId, { profilePic: uploadResponse.secure_url }, { new: true });
     res.status(200).json(updatedUser);
 } catch (error) {
-    
-    console.log(" Error in Update Profile " , error.message);
-    res.status(500).json({ message: "Internal Server Error" });
+    console.log("Error in Update Profile:", error.message);
+    console.log("Full error:", error);
+    res.status(500).json({ message: error.message || "Internal Server Error" });
 }
 
 
